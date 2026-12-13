@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>el shrouk</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f5f7;
+      margin: 0;
+      padding: 25px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+    }
+    .header-box {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid #e5e7eb; 
+      margin-bottom: 24px;
+    }
+    .logo {
+      max-width: 180px;
+      height: auto;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .places-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .place-column {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    /* مربع "صورة" المستقل فوق كل مكان */
+    .photo-trigger-box {
+      width: 90px;
+      height: 70px;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 15px;
+      color: #111827;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .photo-trigger-box:hover {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+    }
+    .place-card {
+      width: 100%;
+      box-sizing: border-box;
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .place-card h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+    .place-card p {
+      margin: 0 0 16px;
+      color: #4b5563;
+      font-size: 15px;
+    }
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      text-decoration: none;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .btn-map {
+      background-color: #2563eb;
+    }
+    .btn-wa {
+      background-color: #16a34a;
+    }
+
+    /* نافذة تفاصيل الصورة عند الضغط على مربع "صورة" */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.active {
+      display: flex;
+    }
+    .modal-box {
+      background-color: #ffffff;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .modal-box img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-box h4 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .modal-box p {
+      margin: 0 0 16px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+    .close-btn {
+      background-color: #111827;
+      color: #ffffff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .modal-box img {
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto 14px;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header-box">
+      <img src="images/el shrouk.jpeg" alt="لوجو الموقع" class="logo">
+    </div>
+
+    <div class="places-row">
+      <!-- المكان الأول ومربع "صورة" فوقه -->
+       <div class="place-column">
+    <div class="photo-trigger-box"   
+         style="display: flex; flex-direction: column; align-items: center; width: 170px; height: auto; padding: 10px; gap: 8px;"
+         onclick="openPhotoDetails('images/macbs.jpeg', 'تفاصيل المكبس', 'مكبس مسطح مقاس ۰.٤ר | معدن بالكامل | قاعده الومنيوم | توزيع ممتاز للحرارة | موفر جيد للكهرباء | مزود ب ريلاى للحمايه من عدم انتظام الكهرباء')">
+      <img src="images/macbs.jpeg" alt="صورة المكان الأول" style="width: 100%; height: 95px; object-fit: contain; background-color: #f8f9fa; border-radius: 8px;">
+      <p style="margin: 0; font-size: 12px; text-align: center;">اضغط على الصورة لعرض التفاصيل</p>
+    </div>
+
+
+
+
+        <div class="place-card">
+          <h3>المكان الأول</h3>
+          <p>وسط البلد مول الاوبرا</p>
+          <div class="btns">
+            <a href="https://maps.app.goo.gl/XBJnBCAYisoLyH3r9" target="_blank" rel="noopener noreferrer" class="btn btn-map">رابط المكان</a>
+            <a href="https://wa.me/201008027063?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener noreferrer" class="btn btn-wa">واتساب</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- المكان الثاني ومربع "صورة" فوقه -->
+       <div class="place-column">
+    <div class="photo-trigger-box"
+         style="display: flex; flex-direction: column; align-items: center; width: 170px; height: auto; padding: 10px; gap: 8px;"
+         onclick="openPhotoDetails('images/GDA.jpeg', 'تفاصيل مكانه عد نقادي', ' ۲ عملات | ضمان سنة | كشف تزوير | شاشة TFT | عد ميكس | سرعة عالية')">
+      <img src="images/GDA.jpeg" alt="صورة المكان الأول" style="width: 100%; height: 95px; object-fit: contain; background-color: #f8f9fa; border-radius: 8px;">
+      <p style="margin: 0; font-size: 12px; text-align: center;">اضغط على الصورة لعرض التفاصيل</p>
+    </div>
+        <div class="place-card">
+          <h3>المكان الثاني</h3>
+          <p>وسط البلد مول البستان</p>
+          <div class="btns">
+            <a href="https://maps.app.goo.gl/Ned8LneUZtC5Xndp8?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn btn-map">رابط المكان</a>
+            <a href="https://wa.me/201005202371?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn-wa">واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة عرض الصورة وتفاصيلها -->
+  <div id="photoModal" class="modal-backdrop" onclick="closeOnBackdrop(event)">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="تفاصيل الصورة">
+      <h4 id="modalTitle"></h4>
+      <p id="modalDesc"></p>
+      <button type="button" class="close-btn" onclick="closePhotoDetails()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    function openPhotoDetails(imgSrc, title, description) {
+      document.getElementById("modalImg").src = imgSrc;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = description;
+      document.getElementById("photoModal").classList.add("active");
+    }
+
+    function closePhotoDetails() {
+      document.getElementById("photoModal").classList.remove("active");
+    }
+
+    function closeOnBackdrop(event) {
+      if (event.target.id === "photoModal") {
+        closePhotoDetails();
+      }
+    }
+  </script>
+
+</body>
+</html>

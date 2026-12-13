@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>ELsrouk</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f8fa;
+      margin: 0;
+      padding: 25px;
+      color: #222;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .header {
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 25px;
+    }
+    .logo {
+      max-width: 140px;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .place-card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      padding-bottom: 18px;
+    }
+    .place-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .place-content {
+      padding: 15px 18px 0;
+    }
+    .place-content h3 {
+      margin: 0 0 8px;
+    }
+    .place-content p {
+      margin: 0 0 14px;
+      color: #555;
+      font-size: 14px;
+    }
+    .actions {
+      padding: 0 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      text-decoration: none;
+      color: #ffffff;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .btn-map {
+      background-color: #1a73e8;
+    }
+    .btn-wa {
+      background-color: #25D366;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- اللوجو في بداية الصفحة -->
+    <header class="header">
+      <img src="images/el shrouk.jpeg" alt="لوجو الموقع" class="logo">
+      <h1>الأماكن المتاحة</h1>
+    </header>
+
+    <!-- الأماكن وصورها وروابط الخرائط والواتساب -->
+    <section class="places-grid">
+      <div class="place-card">
+        <div class="place-content">
+          <h3>المكان الأول</h3>
+          <p>وسط البلد مول الاوبرا</p>
+        </div>
+        <div class="actions">
+          <a href="https://maps.app.goo.gl/ewYFzFDsXnFFBgtj6?g_st=ac" target="_blank" rel="noopener noreferrer" class="btn btn-map">رابط المكان</a>
+          <a href="https://wa.me/201008027063?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D8%A7%D9%84%D8%A3%D9%88%D9%84" target="_blank" rel="noopener noreferrer" class="btn btn-wa">واتساب</a>
+        </div>
+      </div>
+
+      <div class="place-card">
+        <div class="place-content">
+          <h3>المكان الثاني</h3>
+          <p>وسط البلد مول البستان</p>
+        </div>
+        <div class="actions">
+          <a href="https://share.google/iw0g3OE8UQFLY9TIA" target="_blank" rel="noopener noreferrer" class="btn btn-map">رابط المكان</a>
+          <a href="https://wa.me/201005202371?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A" target="_blank" rel="noopener noreferrer" class="btn btn-wa">واتساب</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>
